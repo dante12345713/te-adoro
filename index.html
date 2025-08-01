@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Día de la Novia</title>
+  <link rel="icon" type="image/png" href="kiraaa.png">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: black;
+      font-family: 'Arial', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 500px;
+      margin: 50px auto;
+      background-color: rgba(0, 0, 0, 0.7);
+      border: 2px solid #ff80bf;
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 0 20px #ff80bf;
+      position: relative;
+      z-index: 1;
+    }
+    h1 { color: #ff66c4; font-size: 32px; margin-bottom: 10px; }
+    h2 { font-size: 18px; color: #e6b8d6; margin-bottom: 20px; }
+    .roses {
+      width: 150px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 3px solid #ff66c4;
+      box-shadow: 0 0 20px #ff66c4;
+    }
+    p { font-size: 16px; margin: 10px 0; }
+    .boton {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #ff66c4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff66c4;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .boton:hover {
+      background-color: #ff3399;
+      transform: scale(1.05);
+    }
+
+    .corazon {
+      position: absolute;
+      width: 30px; /* Más grande */
+      height: 30px;
+      background: url('cora.png') no-repeat center;
+      background-size: contain;
+      animation: flotar linear infinite;
+      pointer-events: none;
+      opacity: 0.95; /* Más visible */
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-50vh) scale(1.2); opacity: 0; } /* Suben más alto */
+    }
+
+    @media (max-width: 600px) {
+      .container { margin: 20px; padding: 20px 10px; }
+      .roses { width: 120px; }
+      h1 { font-size: 26px; }
+      p { font-size: 14px; }
+      .boton { font-size: 14px; padding: 10px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Feliz Día de la Novia</h1>
+    <h2>1 de Agosto</h2>
+    <img src="imagen.png" class="roses" alt="Rosas" />
+    <p>Mi amor, en este día especial...</p>
+    <p>Quiero recordarte que eres la razón de mi sonrisa y de mis días felices gracias por estar conmigo, Aunque todavía no eres mi novia, en mi corazón ya ocupas ese lugar. Te adoro mucho." </p>
+    <a class="boton" href="sorpresa.html" onclick="mensajeAmor()">❤️ Haz clic, mi amor</a>
+  </div>
+
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (Math.random() * 2 + 3) + "s"; // 3 a 5s
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 6000);
+    }
+
+    setInterval(crearCorazon, 150); // Más rápido
+
+    function mensajeAmor() {
+      alert("Gracias por existir. Te quiero con todo mi corazón ❤️");
+    }
+  </script>
+</body>
+</html>
+
+
